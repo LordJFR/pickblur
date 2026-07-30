@@ -1,0 +1,5 @@
+# opencv-python>=5.0 has been observed missing cv2.CascadeClassifier on
+# some platforms -- pinned below 5.0 for now, see README Troubleshooting.
+opencv-python>=4.5,<5
+numpy>=1.21
+Pillow>=9.0

@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pickblur"
+version = "0.3.1"
+description = "Interactively pick which faces to blur across a folder of images."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "LordJFR", email = "jorfonrev@gmail.com" }
+]
+requires-python = ">=3.9"
+keywords = ["face", "blur", "privacy", "anonymization", "opencv", "gui", "image-processing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Security",
+]
+dependencies = [
+    # opencv-python>=5.0 has been observed, on some platforms, to ship
+    # without cv2.CascadeClassifier / the objdetect module at all. Pinned
+    # below 5.0 until that is confirmed fixed upstream. See README
+    # "Troubleshooting" section.
+    "opencv-python>=4.5,<5",
+    "numpy>=1.21",
+    "Pillow>=9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/LordJFR/pickblur"
+Documentation = "https://github.com/LordJFR/pickblur#readme"
+Issues = "https://github.com/LordJFR/pickblur/issues"
+Source = "https://github.com/LordJFR/pickblur"
+
+[project.scripts]
+pickblur = "pickblur.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"pickblur.data" = ["*.xml", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
